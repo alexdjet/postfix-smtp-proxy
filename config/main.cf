@@ -1,31 +1,31 @@
 myhostname = mail.internal.lan
 mydomain = internal.lan
 myorigin = $mydomain
-mydestination = $myhostname
+
 smtpd_banner = $myhostname ESMTP Mail Server
 postscreen_greet_banner = $smtpd_banner
 
+inet_interfaces = all
+inet_protocols = ipv4
+mydestination =
+local_recipient_maps =
+local_transport = error: local delivery disabled
+
 #alias_maps = hash:/etc/aliases
 #alias_database = hash:/etc/aliases
-
 
 # relayhost = [smtp.provider1.lan]:587
 sender_canonical_maps = hash:/etc/postfix/sender_canonical
 sender_canonical_classes = envelope_sender, header_sender
 sender_dependent_relayhost_maps = hash:/etc/postfix/sender_relay
 
-
-mynetworks = 127.0.0.0/8, 192.168.65.0/24
+mynetworks = 127.0.0.0/8, 192.168.65.0/24, 172.18.0.0/24
 mailbox_size_limit = 0
 recipient_delimiter = +
-inet_interfaces = all
-inet_protocols = ipv4
 
-
-debug_peer_list = 192.168.65.0/24, smtp.yandex.ru
-debug_peer_level = 2
+debug_peer_list = 127.0.0.0/8, 192.168.65.0/24, 172.18.0.0/24
+debug_peer_level = 3
 maillog_file = /var/log/mail.log
-
 
 # для входящих
 smtpd_tls_cert_file = /etc/ssl/certs/ssl-cert-snakeoil.pem
@@ -50,6 +50,9 @@ smtp_sender_dependent_authentication = yes
 # smtp_tls_loglevel = 2
 # smtp_generic_maps = hash:/etc/postfix/generic
 
+virtual_alias_maps = hash:/etc/postfix/virtual
+
+
 
 
 # minimal_backoff_time = 3600s
@@ -57,7 +60,7 @@ smtp_sender_dependent_authentication = yes
 # queue_run_delay = 1800s
 # maximal_queue_lifetime = 5d
 # notify_classes = bounce, 2bounce, delay, policy, protocol, resource, software
-notify_classes = bounce, resource, software
+# notify_classes = bounce, resource, software
 # biff = no
 # append_dot_mydomain = no
 # readme_directory = no

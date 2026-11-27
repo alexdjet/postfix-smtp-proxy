@@ -1,5 +1,5 @@
-alert@external.lan [smtp.gmail.com]:587
-info@external.lan [smtp.yandex.ru]:587
+info@external.lan [172.17.0.2]:25
+info@external1.lan [172.17.0.2]:25
 @mail.ru [smtp.mail.ru]:587
 @rambler.ru [smtp.rambler.ru]:587
 @mail.me.com [smtp.mail.me.com]:587

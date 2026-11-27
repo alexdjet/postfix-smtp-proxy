@@ -1,1 +1,2 @@
 info@internal.lan info@external.lan
+alert@internal.lan alert@external1.lan

@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SPOOL_DIR="/var/spool/postfix"
+chown root:root /etc/postfix/main.cf
+chmod 644 /etc/postfix/main.cf
 
 if [ -f /etc/postfix/sasl_passwd ]; then
-    chmod 640 /etc/postfix/sasl_passwd
+    chmod 600 /etc/postfix/sasl_passwd
     chown root:postfix /etc/postfix/sasl_passwd
     postmap hash:/etc/postfix/sasl_passwd
 fi
@@ -29,13 +30,20 @@ if [ -f /etc/postfix/generic ]; then
     postmap /etc/postfix/generic
 fi
 
+if [ -f /etc/postfix/virtual ]; then
+    chmod 640 /etc/postfix/virtual
+    chown root:postfix /etc/postfix/virtual
+    postmap /etc/postfix/virtual
+fi
+
 
 ETC_DIR="/var/spool/postfix/etc"
 mkdir -p "$ETC_DIR"
-cp /etc/resolv.conf "$ETC_DIR/resolv.conf"
+cp /etc/resolv.conf /etc/services /etc/hosts "$ETC_DIR/"
 
-postfix set-permissions
-postfix check
+# postfix set-permissions
+# postfix check
+# postfix reload
 
 # В Debian crontabs лежат в /var/spool/cron/crontabs, но для удобства часто используют /etc/cron.d или /etc/crontabs (если есть пакет cronie/etc.)
 # Стандартный путь в Debian: /var/spool/cron/crontabs/root
